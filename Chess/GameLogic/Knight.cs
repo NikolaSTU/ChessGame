@@ -11,6 +11,7 @@ namespace Chess.GameLogic
     {
         public Knight(bool isWhite, int x, int y) : base(isWhite, x, y)
         {
+            Symbol = isWhite ? '♘' : '♞';
 
         }
 

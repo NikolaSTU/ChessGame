@@ -13,6 +13,8 @@ namespace Chess.GameLogic
         public int X { get; set; }
         public int Y { get; set; }
 
+        public virtual Char Symbol { get; set; } = '?';
+
         //image property for ui rendering
 
         protected Piece(bool isWhite, int x, int y)

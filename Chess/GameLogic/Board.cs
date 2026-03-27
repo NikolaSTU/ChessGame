@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -113,6 +114,12 @@ namespace Chess.GameLogic
             {
                 return false;
             }
+
+            if (piece.isWhite != isWhiteTurn)
+            {
+                return false;
+            }
+
             var LegalMoves = piece.GetLegalMoves(this);
             if (!LegalMoves.Contains((targetX, targetY)))
             {
@@ -120,11 +127,14 @@ namespace Chess.GameLogic
             }
             else
             {
+                SetPieceAt(piece.X, piece.Y, null);
                 SetPieceAt(targetX, targetY, piece);
-                SetPieceAt(piece.X, piece.Y, piece);
+                
                 piece.X = targetX;
                 piece.Y = targetY;
 
+
+                isWhiteTurn = !isWhiteTurn;
                 return true;
             }
         }

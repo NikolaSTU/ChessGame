@@ -10,7 +10,7 @@ namespace Chess.GameLogic
     {
         public Rook(bool isWhite, int x, int y) : base(isWhite, x, y)
         {
-
+            Symbol = isWhite ? '♖' : '♜';
         }
 
         public override List<(int x, int y)> GetLegalMoves(Board board)
@@ -37,7 +37,7 @@ namespace Chess.GameLogic
                     }
 
                     var target = board.GetPieceAt(changedX, changedY);
-
+                   
                     if (target == null)
                     {
                         moves.Add((changedX, changedY)); // ako e prazno go dobavq
@@ -47,6 +47,11 @@ namespace Chess.GameLogic
                         moves.Add((changedX, changedY)); // ako e enemy go dobavq + ne pozvolqva napred
                         break;
                     }
+                    else if (target.isWhite == this.isWhite)
+                    {
+                        break;
+                    }
+
                 }
             }
             return moves;

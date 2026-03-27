@@ -10,7 +10,7 @@ namespace Chess.GameLogic
     {
         public Queen(bool isWhite, int x, int y) : base(isWhite, x, y)
         {
-
+            Symbol = isWhite ? '♕' : '♛';
         }
 
         public override List<(int x, int y)> GetLegalMoves(Board board)
@@ -45,6 +45,10 @@ namespace Chess.GameLogic
                     else if (target.isWhite != this.isWhite)
                     {
                         moves.Add((changedX, changedY)); // ako e enemy go dobavq + ne pozvolqva napred
+                        break;
+                    }
+                    else if (target.isWhite == this.isWhite)
+                    {
                         break;
                     }
                 }

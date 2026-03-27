@@ -10,7 +10,7 @@ namespace Chess.GameLogic
     {
         public King(bool isWhite, int x, int y) : base(isWhite, x, y)
         {
-
+            Symbol = isWhite ? '♔' : '♚';
         }
 
         public override List<(int x, int y)> GetLegalMoves(Board board)
